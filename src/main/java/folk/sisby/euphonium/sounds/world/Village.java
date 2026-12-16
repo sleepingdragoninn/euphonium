@@ -6,18 +6,18 @@ import folk.sisby.euphonium.sound.ISoundType;
 import folk.sisby.euphonium.sound.SoundHandler;
 import folk.sisby.euphonium.sound.SurfaceWorldSound;
 import folk.sisby.euphonium.sound.WorldSound;
-import net.minecraft.entity.passive.VillagerEntity;
-import net.minecraft.sound.SoundEvent;
-import net.minecraft.util.math.Box;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.phys.AABB;
 
 public class Village implements ISoundType<WorldSound> {
 	public static SoundEvent SOUND;
 
 	public Village() {
-		SOUND = SoundEvent.of(EuphoniumClient.id("world.village"));
+		SOUND = SoundEvent.createVariableRangeEvent(EuphoniumClient.id("world.village"));
 	}
 
 	public void addSounds(SoundHandler<WorldSound> handler) {
@@ -26,12 +26,12 @@ public class Village implements ISoundType<WorldSound> {
 		handler.getSounds().add(new SurfaceWorldSound(handler.getPlayer()) {
 			@Override
 			public boolean isValidSituationCondition() {
-				Box bb = new Box(player.getBlockPos()).expand(32);
-				List<VillagerEntity> villagers = level.getNonSpectatingEntities(VillagerEntity.class, bb);
+				AABB bb = new AABB(player.blockPosition()).inflate(32);
+				List<Villager> villagers = level.getEntitiesOfClass(Villager.class, bb);
 
 				if (villagers.size() >= 2) {
-					VillagerEntity villager = villagers.get(player.getRandom().nextInt(villagers.size()));
-					setPos(villager.getBlockPos());
+					Villager villager = villagers.get(player.getRandom().nextInt(villagers.size()));
+					setPos(villager.blockPosition());
 					return true;
 				}
 
@@ -52,7 +52,7 @@ public class Village implements ISoundType<WorldSound> {
 
 			@Override
 			public int getDelay() {
-				return level.random.nextInt(400) + 320;
+				return level.getRandom().nextInt(400) + 320;
 			}
 
 			@Override

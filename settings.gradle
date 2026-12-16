@@ -1,14 +1,12 @@
 pluginManagement {
 	repositories {
-		maven { url 'https://maven.fabricmc.net/' }
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		mavenCentral()
 		gradlePluginPortal()
 	}
 }
 
-dependencyResolutionManagement {
-	versionCatalogs {
-		create("libs") {
-			from(files("libs.versions.toml"))
-		}
-	}
-}
+rootProject.name = 'euphonium'

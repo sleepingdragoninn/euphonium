@@ -1,27 +1,30 @@
 {
 	"schemaVersion": 1,
-	"id": "${modId}",
+	"id": "euphonium",
 	"version": "${version}",
-	"name": "${modName}",
-	"description": "${modDescription}",
+	"name": "Euphonium",
+	"description": "Ambient sounds suitable for vanilla minecraft",
 	"authors": [
-		"${authors}"
+		"svenhjol",
+		"Sisby folk"
 	],
 	"contact": {
-		"homepage": "${homepage}",
-		"issues": "${issues}",
-		"sources": "${sources}"
+		"homepage": "https://modrinth.com/mod/euphonium",
+		"issues": "https://github.com/sleepingdragoninn/euphonium/issues",
+		"sources": "https://github.com/sleepingdragoninn/euphonium"
 	},
-	"license": "${license}",
-	"icon": "assets/${modId}/icon.png",
+	"license": "LGPL-3.0-or-later",
+	"icon": "assets/euphonium/icon.png",
 	"entrypoints": {
 		"client": [
 			"folk.sisby.euphonium.EuphoniumClient"
 		]
 	},
 	"depends": {
-		"fabricloader": ">=${fl}",
-		"minecraft": ">=${mc}",
-		"fabric-api": ">=${fapi}"
-	}
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"environment": "client"
 }
