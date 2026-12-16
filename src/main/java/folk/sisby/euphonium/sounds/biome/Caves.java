@@ -4,27 +4,27 @@ import folk.sisby.euphonium.EuphoniumClient;
 import folk.sisby.euphonium.sound.BiomeSound;
 import folk.sisby.euphonium.sound.ISoundType;
 import folk.sisby.euphonium.sound.SoundHandler;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.registry.tag.BiomeTags;
-import net.minecraft.sound.SoundEvent;
-import net.minecraft.world.biome.Biome;
-import net.minecraft.world.biome.BiomeKeys;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 
 public class Caves implements ISoundType<BiomeSound> {
-	public static final Predicate<RegistryEntry<Biome>> VALID_BIOME =
-		holder -> holder.isIn(BiomeTags.IS_BEACH);
+	public static final Predicate<Holder<Biome>> VALID_BIOME =
+		holder -> holder.is(BiomeTags.IS_BEACH);
 	public static SoundEvent DEEP_DARK;
 	public static SoundEvent DRIPSTONE;
 	public static SoundEvent LUSH;
 
 	public Caves() {
-		DEEP_DARK = SoundEvent.of(EuphoniumClient.id("biome.caves.deep_dark"));
-		DRIPSTONE = SoundEvent.of(EuphoniumClient.id("biome.caves.dripstone"));
-		LUSH = SoundEvent.of(EuphoniumClient.id("biome.caves.lush"));
+		DEEP_DARK = SoundEvent.createVariableRangeEvent(EuphoniumClient.id("biome.caves.deep_dark"));
+		DRIPSTONE = SoundEvent.createVariableRangeEvent(EuphoniumClient.id("biome.caves.dripstone"));
+		LUSH = SoundEvent.createVariableRangeEvent(EuphoniumClient.id("biome.caves.lush"));
 	}
 
 	@Override
@@ -32,8 +32,8 @@ public class Caves implements ISoundType<BiomeSound> {
 		// Deep dark caves.
 		handler.getSounds().add(new BiomeSound(handler.getPlayer()) {
 			@Override
-			public boolean isValidBiomeCondition(RegistryEntry<Biome> holder, RegistryKey<Biome> key) {
-				return key.equals(BiomeKeys.DEEP_DARK);
+			public boolean isValidBiomeCondition(Holder<Biome> holder, ResourceKey<Biome> key) {
+				return key.equals(Biomes.DEEP_DARK);
 			}
 
 			@Override
@@ -51,8 +51,8 @@ public class Caves implements ISoundType<BiomeSound> {
 		// Dripstone caves.
 		handler.getSounds().add(new BiomeSound(handler.getPlayer()) {
 			@Override
-			public boolean isValidBiomeCondition(RegistryEntry<Biome> holder, RegistryKey<Biome> key) {
-				return key.equals(BiomeKeys.DRIPSTONE_CAVES);
+			public boolean isValidBiomeCondition(Holder<Biome> holder, ResourceKey<Biome> key) {
+				return key.equals(Biomes.DRIPSTONE_CAVES);
 			}
 
 			@Override
@@ -70,8 +70,8 @@ public class Caves implements ISoundType<BiomeSound> {
 		// Lush caves.
 		handler.getSounds().add(new BiomeSound(handler.getPlayer()) {
 			@Override
-			public boolean isValidBiomeCondition(RegistryEntry<Biome> holder, RegistryKey<Biome> key) {
-				return key.equals(BiomeKeys.LUSH_CAVES);
+			public boolean isValidBiomeCondition(Holder<Biome> holder, ResourceKey<Biome> key) {
+				return key.equals(Biomes.LUSH_CAVES);
 			}
 
 			@Override

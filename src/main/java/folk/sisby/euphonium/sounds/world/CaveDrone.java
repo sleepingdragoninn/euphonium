@@ -6,15 +6,15 @@ import folk.sisby.euphonium.sound.ISoundType;
 import folk.sisby.euphonium.sound.LoopedWorldSound;
 import folk.sisby.euphonium.sound.SoundHandler;
 import folk.sisby.euphonium.sound.WorldSound;
-import net.minecraft.sound.SoundEvent;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
 import org.jetbrains.annotations.Nullable;
 
 public class CaveDrone implements ISoundType<WorldSound> {
 	public static SoundEvent SOUND;
 
 	public CaveDrone() {
-		SOUND = SoundEvent.of(EuphoniumClient.id("world.cave"));
+		SOUND = SoundEvent.createVariableRangeEvent(EuphoniumClient.id("world.cave"));
 	}
 
 	public void addSounds(SoundHandler<WorldSound> handler) {
@@ -23,14 +23,14 @@ public class CaveDrone implements ISoundType<WorldSound> {
 		handler.getSounds().add(new LoopedWorldSound(handler.getPlayer()) {
 			@Override
 			public boolean isValidSituationCondition() {
-				BlockPos pos = player.getBlockPos();
-				int light = level.getLightLevel(pos);
+				BlockPos pos = player.blockPosition();
+				int light = level.getMaxLocalRawBrightness(pos);
 
-				if (!EuphoniumWorld.VALID_CAVE_DIMENSIONS.contains(level.getRegistryKey().getValue())) {
+				if (!EuphoniumWorld.VALID_CAVE_DIMENSIONS.contains(level.dimension().identifier())) {
 					return false;
 				}
 
-				if (!level.isSkyVisibleAllowingSea(pos) && pos.getY() <= player.getWorld().getSeaLevel()) {
+				if (!level.canSeeSkyFromBelowWater(pos) && pos.getY() <= player.level().getSeaLevel()) {
 					return pos.getY() <= EuphoniumClient.CONFIG.worldAmbience.caveDroneDepth || light <= EuphoniumClient.CONFIG.worldAmbience.caveLightLevel;
 				}
 
@@ -39,7 +39,7 @@ public class CaveDrone implements ISoundType<WorldSound> {
 
 			@Override
 			public boolean isValidPlayerCondition() {
-				return !player.isSubmergedInWater();
+				return !player.isUnderWater();
 			}
 
 			@Nullable

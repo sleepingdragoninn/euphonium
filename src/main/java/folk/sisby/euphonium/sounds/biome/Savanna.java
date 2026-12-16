@@ -6,24 +6,24 @@ import folk.sisby.euphonium.sound.BiomeSound;
 import folk.sisby.euphonium.sound.ISoundType;
 import folk.sisby.euphonium.sound.SoundHandler;
 import folk.sisby.euphonium.sound.SurfaceBiomeSound;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.registry.tag.BiomeTags;
-import net.minecraft.sound.SoundEvent;
-import net.minecraft.world.biome.Biome;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.biome.Biome;
 
 public class Savanna implements ISoundType<BiomeSound> {
-	public static final Predicate<RegistryEntry<Biome>> VALID_BIOME =
-		holder -> holder.isIn(BiomeTags.IS_SAVANNA);
+	public static final Predicate<Holder<Biome>> VALID_BIOME =
+		holder -> holder.is(BiomeTags.IS_SAVANNA);
 	public static SoundEvent DAY_SOUND;
 	public static SoundEvent NIGHT_SOUND;
 
 	public Savanna() {
-		DAY_SOUND = SoundEvent.of(EuphoniumClient.id("biome.savanna.day"));
-		NIGHT_SOUND = SoundEvent.of(EuphoniumClient.id("biome.savanna.night"));
+		DAY_SOUND = SoundEvent.createVariableRangeEvent(EuphoniumClient.id("biome.savanna.day"));
+		NIGHT_SOUND = SoundEvent.createVariableRangeEvent(EuphoniumClient.id("biome.savanna.night"));
 	}
 
 	@Override
@@ -42,7 +42,7 @@ public class Savanna implements ISoundType<BiomeSound> {
 			}
 
 			@Override
-			public boolean isValidBiomeCondition(RegistryEntry<Biome> holder, RegistryKey<Biome> key) {
+			public boolean isValidBiomeCondition(Holder<Biome> holder, ResourceKey<Biome> key) {
 				return VALID_BIOME.test(holder);
 			}
 		});
@@ -61,7 +61,7 @@ public class Savanna implements ISoundType<BiomeSound> {
 			}
 
 			@Override
-			public boolean isValidBiomeCondition(RegistryEntry<Biome> holder, RegistryKey<Biome> key) {
+			public boolean isValidBiomeCondition(Holder<Biome> holder, ResourceKey<Biome> key) {
 				return VALID_BIOME.test(holder);
 			}
 		});
